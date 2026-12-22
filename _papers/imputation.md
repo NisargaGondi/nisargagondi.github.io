@@ -2,7 +2,7 @@
 title: Multi-Constraint Time Series Imputation
 short: Filling gaps in sensor data
 order: 2
-authors: Nisarga Gondi and Kayarvizhy&nbsp;N.
+authors: <b>Nisarga&nbsp;Gondi</b> and <a href="https://bmsce.ac.in/home/facultyProfile/31/Dr-Kayarvizhy-N">Kayarvizhy&nbsp;N.</a>
 venue: IEEE INDIACom, Delhi, April 2025.
 description: Twelve ways to fill the gaps in sensor data, tested on ten datasets. No single one wins everywhere. Run one after the other, the winners cut the error on Swiss river data by more than half.
 art: gaps

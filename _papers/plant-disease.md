@@ -2,7 +2,7 @@
 title: Intelligent plant disease detection using twin attention optimal convolutional neural network
 short: Plant disease detection
 order: 3
-authors: Prameetha Pai, Namitha S.&nbsp;J., Sowmya&nbsp;T., Amutha&nbsp;S. and Nisarga Gondi.
+authors: <a href="https://bmsce.ac.in/home/facultyProfile/502/Prameetha--Pai">Prameetha&nbsp;Pai</a>, <a href="https://bmsce.ac.in/home/facultyProfile/730/Namitha-SJ">Namitha&nbsp;S.&nbsp;J.</a>, <a href="https://bmsce.ac.in/home/facultyProfile/538/Sowmya--T">Sowmya&nbsp;T.</a>, <a href="https://scholar.google.com/citations?user=1NDC0oUAAAAJ">Amutha&nbsp;S.</a> and <b>Nisarga&nbsp;Gondi</b>.
 venue: IAES International Journal of Artificial Intelligence, February 2026.
 description: Finding diseases in rice leaves with a network that has to be taught to look at the spots and not at the soil.
 art: leaf

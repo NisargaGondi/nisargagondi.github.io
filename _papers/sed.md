@@ -2,7 +2,7 @@
 title: "Self-Evolving Defense: Continual Security Policy Learning for LLM Agents"
 short: Self-Evolving Defense
 order: 1
-authors: Minh Nhat Le*, Nisarga Gondi*, Yibo Peng, Ronghao Ni, Limin Jia, Beidi Chen and Haizhong Zheng. *Joint first authors.
+authors: <a href="https://github.com/nhminle">Minh&nbsp;Nhat&nbsp;Le</a>*, <b>Nisarga&nbsp;Gondi</b>*, <a href="https://pppyb.github.io/">Yibo&nbsp;Peng</a>, <a href="https://rogerni.github.io/">Ronghao&nbsp;Ni</a>, <a href="https://www.cylab.cmu.edu/directory/bios/jia-limin.html">Limin&nbsp;Jia</a>, <a href="https://www.ece.cmu.edu/directory/bios/chen-beidi.html">Beidi&nbsp;Chen</a> and <a href="https://zhenghaizhong.com/">Haizhong&nbsp;Zheng</a>. *Joint first authors.
 venue: arXiv, September 2026. NeurIPS 2026 workshop on agents that manage agents.
 description: A defense for AI agents that writes down the attacks that got through and looks them up on the next task. Hidden instructions work 0.42% of the time, against 49% with no defense.
 art: bill

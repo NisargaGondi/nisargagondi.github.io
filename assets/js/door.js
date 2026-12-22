@@ -6,9 +6,17 @@
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- the lock ---------- */
-  var LOCK = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:8787" : "https://board.nisargagondi.com";
+  var LOCK = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:8787" : "https://board.nisargagondi.com", last = 0;
+  function reach(how) { return fetch(LOCK, Object.assign({ signal: AbortSignal.timeout(10000) }, how)); }
+  async function keepTrying(how) {                        // some networks lose the first connection or two, a VPN for example. So knock again before calling it stuck
+    for (var n = 0; ; n++) {
+      try { return await reach(how); } catch (e) { if (n === 4 || e.name !== "TypeError") throw e; if (n && busy) told("No answer. Knocking again."); await wait(300 + n * 500); }
+    }
+  }
   async function ask(word, more) {                        // the server says no, or sends the page behind the door
-    var res = await fetch(LOCK, { method: "POST", body: JSON.stringify(Object.assign({ password: word }, more)), signal: AbortSignal.timeout(10000) }), said = await res.json();
+    var how = { method: "POST", body: JSON.stringify(Object.assign({ password: word }, more)) };
+    if (more && Date.now() - last > 60000) await keepTrying({ mode: "no-cors" });     // nobody should be on the wall twice, so sign only once, over a connection that works
+    var res = await (more ? reach(how) : keepTrying(how)), said = await res.json(); last = Date.now();
     if (!res.ok) throw said; return said;
   }
 
@@ -60,7 +68,7 @@
       said = await ask(t); await wait(Math.max(0, 900 - (Date.now() - t0))); swan = "listen";
       if (said.open) return await enter(said, t);
       r = said.robot ? [said.robot, said.text] : help ? NO[2] : NO[knocks++ % NO.length];
-    } catch (e) { swan = "listen"; r = e && e.slow ? ["SLOW DOWN.", "That’s a lot of guesses. Try again in a minute."] : ["IT'S STUCK.", "The door is stuck. Check your connection and try again."]; }
+    } catch (e) { swan = "listen"; r = e && e.slow ? ["SLOW DOWN.", "That’s a lot of guesses. Try again in a minute."] : ["IT'S STUCK.", "The door is stuck. Check your connection and try again. A VPN can jam it, too."]; }
     bot.eyes = "flat"; say = { who: "bot", t: r[0] }; told(r[1]); draw(); field.select(); busy = false;
   }
   form.addEventListener("submit", function (e) { e.preventDefault(); var t = field.value.trim(); if (!t) { say = { who: "bot", t: "PASSWORD?" }; draw(); return field.focus(); } knock(t); });
