@@ -1,0 +1,1 @@
+<details class="index"><summary>{{ include.label | default: "On this page" }}</summary><ol>{% for p in include.parts offset:1 %}<li{% if p.sub %} class="sub"{% endif %}><a href="#{{ p.id }}">{{ p.title }}</a></li>{% endfor %}</ol></details>

@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{%- assign body = content | margin -%}
+{%- assign parts = body | parts -%}
+<article class="w text{% if parts.size > 2 %} railed{% endif %}">
+  {%- if parts.size > 2 %}
+  {% include rail.html parts=parts title=page.title %}
+  {%- endif %}
+  <div class="prose">
+    <header class="head">
+      <div class="m facts"><p>{{ page.where }}<br>{{ page.when }}</p>{% if page.with %}{{ page.with | markdownify | strip }}{% endif %}{% if page.built %}<p>Built with {{ page.built }}.</p>{% endif %}{% if page.links %}<p class="lk">{% for l in page.links %}<a href="{{ l.url }}">{{ l.name }}</a> {% endfor %}</p>{% endif %}</div>
+      <h1>{{ page.title }}</h1>
+    </header>
+    {% if page.art %}{% include art.html name=page.art alt=page.art_alt %}{% endif %}
+    {%- if parts.size > 3 %}
+    {% include parts.html parts=parts %}
+    {%- endif %}
+    {{ body }}
+  </div>
+  <p class="lk more">{% if page.next %}<span>Next: <a href="{{ page.next.url }}">{{ page.next.title }}</a></span> {% endif %}<a href="/projects/">All projects</a></p>
+</article>

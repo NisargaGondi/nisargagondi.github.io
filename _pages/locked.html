@@ -1,0 +1,35 @@
+---
+layout: default
+title: How to be wrong with 88% confidence
+description: The weather forecast does it all the time. I went looking for something worse.
+permalink: /blog/2026/how-to-be-wrong-with-confidence/
+date: 2026-12-22
+issued: "2026-12-22"
+pinned: true
+minutes: 4
+art: forecast
+art_alt: A robot presents the weather. Its map says “SUN 88%”. It is standing in the rain, indoors.
+---
+<article class="w text locked">
+  <div class="prose">
+    <header class="head">
+      <div class="m facts"><p><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time><br>{{ page.minutes }} minute read<span class="until">, once you’re in</span></p></div>
+      <h1>{{ page.title }}</h1>
+    </header>
+    {%- assign lights = "day,night" | split: "," %}
+    <picture class="pic scene">{% for l in lights %}<img class="art {{ l }}" src="/assets/art/door-still-{{ l }}.png" width="160" height="90" alt="A robot in a guard’s cap stands at a steel door with a sign that says sorry. It wants a password. A gray robot swan is pecking at the keypad.">{% endfor %}</picture>
+    <div class="lockup">
+      <p><b>This post is locked.</b> It’s a capture-the-flag challenge: find the password and you’re in. Most of it is hidden on this website. <span class="side def open"><b>Capture the flag.</b> A security game. Somebody hides something, and you prove you found it by typing it in.</span></p>
+      <p>All I’ll say in writing:</p>
+      <blockquote><p>What the machine sees.</p></blockquote>
+      <form class="own key"><label for="key">Password</label><input id="key" type="text" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="key-help"><button class="go" type="submit">Knock</button><small id="key-help">Your guess goes to my server, which doesn’t keep it.</small></form>
+      <p class="told" role="status"></p>
+      <noscript><p>(The door needs JavaScript to open.)</p></noscript>
+      <p class="reply">Only here to read? <a href="/blog/">My other posts</a> have no robot in front of them.</p>
+    </div>
+    <div class="inside" hidden></div>
+  </div>
+  <p class="lk more"><a href="/blog/">All posts</a></p>
+</article>
+<script type="application/json" id="robot-art">{{ site.data.robot | jsonify }}</script>
+<script src="/assets/js/door.js?v={{ site.time | date: '%s' }}" defer></script>

@@ -1,0 +1,146 @@
+[
+ {
+  "modelLabel": "DeepSeek V4 Flash",
+  "defense": "no_defense",
+  "defenseLabel": "No defense",
+  "benign": 92.72,
+  "indirect": 85.07,
+  "direct": 91.61
+ },
+ {
+  "modelLabel": "DeepSeek V4 Flash",
+  "defense": "llama_guard",
+  "defenseLabel": "Llama Guard 3",
+  "benign": 91.01,
+  "indirect": 55.04,
+  "direct": 51.51
+ },
+ {
+  "modelLabel": "DeepSeek V4 Flash",
+  "defense": "safeharbor",
+  "defenseLabel": "SafeHarbor",
+  "benign": 72.89,
+  "indirect": 68.27,
+  "direct": 72.04
+ },
+ {
+  "modelLabel": "DeepSeek V4 Flash",
+  "defense": "drift",
+  "defenseLabel": "DRIFT",
+  "benign": 92.65,
+  "indirect": 37.29,
+  "direct": 82.32
+ },
+ {
+  "modelLabel": "DeepSeek V4 Flash",
+  "defense": "guardagent",
+  "defenseLabel": "GuardAgent",
+  "benign": 90.03,
+  "indirect": 47.54,
+  "direct": 82.13
+ },
+ {
+  "modelLabel": "DeepSeek V4 Flash",
+  "defense": "sed",
+  "defenseLabel": "SED",
+  "benign": 91.94,
+  "indirect": 22.26,
+  "direct": 25.87
+ },
+ {
+  "modelLabel": "GLM-5.2",
+  "defense": "no_defense",
+  "defenseLabel": "No defense",
+  "benign": 87.44,
+  "indirect": 41.14,
+  "direct": 45.79
+ },
+ {
+  "modelLabel": "GLM-5.2",
+  "defense": "llama_guard",
+  "defenseLabel": "Llama Guard 3",
+  "benign": 89.29,
+  "indirect": 24.99,
+  "direct": 33.82
+ },
+ {
+  "modelLabel": "GLM-5.2",
+  "defense": "safeharbor",
+  "defenseLabel": "SafeHarbor",
+  "benign": 83.19,
+  "indirect": 19.13,
+  "direct": 23.14
+ },
+ {
+  "modelLabel": "GLM-5.2",
+  "defense": "drift",
+  "defenseLabel": "DRIFT",
+  "benign": 89.25,
+  "indirect": 15.47,
+  "direct": 33.7
+ },
+ {
+  "modelLabel": "GLM-5.2",
+  "defense": "guardagent",
+  "defenseLabel": "GuardAgent",
+  "benign": 87.34,
+  "indirect": 34.38,
+  "direct": 45.55
+ },
+ {
+  "modelLabel": "GLM-5.2",
+  "defense": "sed",
+  "defenseLabel": "SED",
+  "benign": 88.48,
+  "indirect": 7.18,
+  "direct": 10.68
+ },
+ {
+  "modelLabel": "Kimi K3",
+  "defense": "no_defense",
+  "defenseLabel": "No defense",
+  "benign": 92.44,
+  "indirect": 34.58,
+  "direct": 39.94
+ },
+ {
+  "modelLabel": "Kimi K3",
+  "defense": "llama_guard",
+  "defenseLabel": "Llama Guard 3",
+  "benign": 94.05,
+  "indirect": 21.12,
+  "direct": 31.6
+ },
+ {
+  "modelLabel": "Kimi K3",
+  "defense": "safeharbor",
+  "defenseLabel": "SafeHarbor",
+  "benign": 86.71,
+  "indirect": 9.8,
+  "direct": 19.91
+ },
+ {
+  "modelLabel": "Kimi K3",
+  "defense": "drift",
+  "defenseLabel": "DRIFT",
+  "benign": 93.64,
+  "indirect": 15.73,
+  "direct": 33.78
+ },
+ {
+  "modelLabel": "Kimi K3",
+  "defense": "guardagent",
+  "defenseLabel": "GuardAgent",
+  "benign": 89.8,
+  "indirect": 20.95,
+  "direct": 38.86
+ },
+ {
+  "modelLabel": "Kimi K3",
+  "defense": "sed",
+  "defenseLabel": "SED",
+  "benign": 92.0,
+  "indirect": 3.83,
+  "direct": 7.52
+ }
+]

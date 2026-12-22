@@ -1,0 +1,14 @@
+<footer>
+  <div class="w g">
+    <div>
+      {%- unless page.url == "/cv/" %}
+      <p class="big">I’m looking for full-time roles in AI security and applied ML from May 2027.</p>
+      {%- endunless %}
+      <p class="lk"><a href="mailto:{{ site.email }}">{{ site.email }}</a> <a href="{{ site.linkedin }}">LinkedIn</a> <a href="{{ site.github }}">GitHub</a> <a href="{{ site.orcid }}">ORCID</a> <a href="/feed.xml">RSS</a></p>
+      {%- if site.goatcounter %}
+      <p class="m counted">Visits are counted with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>: no cookies, and nothing that says who you are.</p>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="river" aria-hidden="true"></div>
+</footer>

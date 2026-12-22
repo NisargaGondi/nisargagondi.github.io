@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- capture whole -%}
+{{ content }}
+<h2 id="abstract">{% if page.abstract %}Abstract{% else %}In short{% endif %}</h2>
+{{ page.abstract | default: page.summary | markdownify }}
+<h2 id="cite">Cite it</h2>
+<pre>{{ page.bibtex | escape }}</pre>
+<p class="m"><button class="again copy" type="button" hidden>Copy it</button></p>
+{%- endcapture -%}
+{%- assign body = whole | margin -%}
+{%- assign parts = body | parts -%}
+<article class="w text railed">
+  {% include rail.html parts=parts title=page.short %}
+  <div class="prose">
+    <header class="head">
+      <div class="m facts"><p>{{ page.authors }}</p><p>{{ page.venue }}</p><p class="lk">{% for l in page.links %}<a href="{{ l.url }}">{{ l.name }}</a> {% endfor %}</p></div>
+      <h1 class="long">{{ page.title }}</h1>
+    </header>
+    {% include art.html name=page.art alt=page.art_alt %}
+    {%- if parts.size > 3 %}
+    {% include parts.html parts=parts %}
+    {%- endif %}
+    {{ body }}
+  </div>
+  <p class="lk more">{% if page.next %}<span>Next: <a href="{{ page.next.url }}">{{ page.next.short }}</a></span> {% endif %}<a href="/publications/">All papers</a></p>
+</article>

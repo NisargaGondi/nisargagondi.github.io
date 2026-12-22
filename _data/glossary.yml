@@ -1,0 +1,53 @@
+# One entry per word. `short` is what appears in the margin of a post, so keep it to a sentence or two.
+# `more` only shows on the glossary page. Order doesn't matter, the site sorts them.
+# To use a word in a post: [prompt injection](/glossary/#prompt-injection)
+- term: Adaptive attack
+  short: An attack built with your defense in mind. If the attacker hasn’t read your paper, you have only tested against strangers.
+- term: Adversarial suffix
+  short: Gibberish added to the end of a request, tuned by a computer until the model says yes. GCG is the best-known way to make one.
+  more: It looks like a cat walked over the keyboard, which is why rules written by reading human conversations tend to miss it. From [Zou and others, 2023](https://arxiv.org/abs/2307.15043).
+- term: Agent
+  short: "A language model that can do things as well as talk: open pages, call tools, send the email."
+  more: The doing is what makes the security interesting. A chatbot that gets fooled says something silly. An agent that gets fooled has your inbox.
+- term: Attack success rate
+  short: The share of attacks that get the model to do the harmful thing. Lower is better, unless you are the attacker.
+  more: Always ask which attacks. A low number against last year’s says very little about this year’s.
+- term: Benchmark
+  short: A fixed set of tests that everyone runs, so two ideas can be compared fairly.
+  more: "I think of it as a photograph: sharp, useful, and already in the past."
+- term: Crescendo
+  short: A jailbreak spread over a whole conversation. Every message looks harmless, and each one leans a little further than the last.
+  more: Reading one message at a time is exactly how you miss it. From [Russinovich, Salem and Eldan, 2024](https://arxiv.org/abs/2404.01833).
+- term: Foot in the door
+  short: A jailbreak that starts with a small, reasonable request and uses the yes to get a bigger one. Salespeople have known this for decades.
+- term: Guardrail
+  short: A check that sits around a model and blocks bad inputs, outputs or actions.
+  more: One that was fitted to last year’s jailbreaks is a benchmark with a latency budget.
+- term: Jailbreak
+  short: Any prompt that talks a model into something it was trained to refuse.
+- term: Monitoring
+  short: Watching a model while people are using it, so an action can still be stopped before it happens.
+  more: If a benchmark is a photograph, this is the camera you leave on.
+- term: Physical AI
+  short: "AI that has to deal with a body: robots, cars, drones, and the physics that comes with them."
+- term: Prompt injection
+  short: Instructions hidden in something the agent reads, like a web page or an email, that it then follows as if they came from you.
+  more: The robot on the [home page](/) falls for this one. It reads a sign on a bridge and throws your pierogies in the river.
+- term: Recall
+  short: Out of everything you were looking for, the share you actually found. It’s the number to watch when a miss is worse than a false alarm.
+- term: Red teaming
+  short: Attacking your own system on purpose, before somebody else does it for free.
+- term: Security policy
+  short: A rule an agent looks up before it acts. In [Self-Evolving Defense](/publications/sed/), the agent’s own failures write them.
+- term: Shadow thread
+  short: Quik’s own copy of a group chat, in plain SMS. The original runs on RCS, which Quik can’t use.
+  more: RCS is the newer kind of texting in Google Messages. Every phone maker puts the copy somewhere slightly different, and a scam warning is no use in a chat you never open.
+- term: Utility
+  short: How well the model still does its normal job with the defense switched on.
+  more: A model that refuses everything is very safe and very useless.
+- term: World model
+  short: A model that learns how an environment behaves, so it can predict what happens next when something acts in it.
+- term: Z3
+  short: A solver from Microsoft Research. You give it rules and a question, and it either finds a case that breaks them or proves there isn’t one.
+- term: Zero-day
+  short: A flaw attackers can use before anyone has had a single day to fix it.

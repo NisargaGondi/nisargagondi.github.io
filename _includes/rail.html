@@ -1,0 +1,10 @@
+<nav class="rail" aria-label="On this page">
+    <div>
+      <ol>
+        {%- for p in include.parts %}
+        <li style="--n:{{ p.words }}"{% if p.sub %} class="sub"{% endif %}><a href="#{{ p.id | default: 'main' }}">{{ p.title | default: include.title }}</a>{% if forloop.first and include.mins %}<small data-mins="{{ include.mins }}">{{ include.mins }} minute read</small>{% endif %}</li>
+        {%- endfor %}
+      </ol>
+      <i></i>
+    </div>
+  </nav>

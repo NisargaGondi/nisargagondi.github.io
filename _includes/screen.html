@@ -1,0 +1,4 @@
+{%- assign sides = "day,night" | split: "," -%}
+<figure class="screen"{% if include.film %} data-film="/assets/film/{{ include.name }}"{% endif %}><div class="view">{% for t in sides %}<picture class="{{ t }}"><source media="screen and (max-width:760px)" srcset="/assets/photos/{{ include.name }}-phone-{{ t }}.webp" width="{{ include.pw }}" height="{{ include.ph }}"><img src="/assets/photos/{{ include.name }}-{{ t }}.webp" width="{{ include.w }}" height="{{ include.h }}" alt="{{ include.alt }}" loading="lazy" decoding="async"></picture>{% endfor %}</div><figcaption>{{ include.caption }}{% if include.film %} <span class="film" hidden>{{ include.film }} <button class="again" type="button">Pause</button></span>{% endif %}</figcaption></figure>
+{%- if include.film %}
+<script src="/assets/js/film.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}

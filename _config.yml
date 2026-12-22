@@ -1,0 +1,61 @@
+title: Nisarga Gondi
+description: I break AI agents, then make them harder to break. Master’s student at Carnegie Mellon, looking for full-time roles in AI security and applied ML from May 2027.
+url: https://nisargagondi.com
+lang: en
+timezone: America/New_York
+
+email: ngondi@andrew.cmu.edu
+github: https://github.com/NisargaGondi
+linkedin: https://www.linkedin.com/in/nisarga-gondi
+orcid: https://orcid.org/0009-0003-1881-204X
+resume: /assets/pdf/NisargaGondi_Resume_AISec.pdf
+resume_ml: /assets/pdf/NisargaGondi_Resume_ML.pdf
+
+# visit counts: the code you picked at goatcounter.com. While this is empty, nothing is counted.
+goatcounter: ngondi
+
+permalink: /blog/:year/:title/
+
+# what the picture for shared links of the home page shows
+home_alt: "Nisarga Gondi. I break AI agents, then make them harder to break. Below the words, a pixel drawing of downtown Pittsburgh between two gold bridges."
+
+collections:
+  papers:
+    output: true
+    sort_by: order
+    permalink: /publications/:name/
+  projects:
+    output: true
+    sort_by: order
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { type: posts }
+    values: { layout: post, art: notes, art_alt: "A robot writes in its notebook under a desk lamp while a gray robot swan watches through the window" }
+  - scope: { type: projects }
+    values: { layout: project }
+  - scope: { type: papers }
+    values: { layout: paper, excerpt_separator: "<!--more-->" }
+  - scope: { path: assets }
+    values: { sitemap: false }
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+feed:
+  posts_limit: 20
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+
+sass:
+  style: compressed
+
+include: [_pages]
+exclude:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md

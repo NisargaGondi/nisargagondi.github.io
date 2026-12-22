@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- assign mins = content | minutes -%}
+{%- assign body = content | margin -%}
+{%- assign parts = body | parts -%}
+<article class="w text{% if parts.size > 2 %} railed{% endif %}">
+  {%- if parts.size > 2 %}
+  {% include rail.html parts=parts title=page.title mins=mins %}
+  {%- endif %}
+  <div class="prose">
+    <header class="head">
+      <div class="m facts"><p>{% if page.draft %}<b>Draft.</b> Only on this computer.<br>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time><br>{{ mins }} minute read</p></div>
+      <h1>{{ page.title }}</h1>
+    </header>
+    {% if page.art %}{% include art.html name=page.art alt=page.art_alt %}{% endif %}
+    {%- if parts.size > 2 %}
+    {% include parts.html parts=parts label="In this post" %}
+    {%- endif %}
+    {{ body }}
+    <p class="reply">Think I’m wrong? <a href="mailto:{{ site.email }}?subject={{ page.title | prepend: 'Re: ' | cgi_escape | replace: '+', '%20' }}">Email me</a>, I like being argued with.</p>
+  </div>
+  <p class="lk more">{% assign other = page.previous | default: page.next %}{% if other %}<span>Next: <a href="{{ other.url }}">{{ other.title }}</a></span> {% endif %}<a href="/blog/">All posts</a></p>
+</article>

@@ -1,0 +1,9 @@
+{%- comment %} Only on the published site, and only once `goatcounter` in _config.yml has a code. The integrity value makes browsers refuse the script if it ever changes. {% endcomment %}
+<script>
+document.querySelectorAll('a[href^="mailto:"],a[href$=".pdf"]').forEach(function (a) {
+  var mail = a.protocol === "mailto:";
+  a.dataset.goatcounterClick = mail ? "email" : a.pathname.split("/").pop();
+  a.dataset.goatcounterTitle = mail ? "Clicked an email link" : "Opened a PDF";
+});
+</script>
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>

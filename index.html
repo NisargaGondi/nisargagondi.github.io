@@ -1,0 +1,108 @@
+---
+layout: default
+title: Nisarga Gondi
+---
+<div class="w g hero">
+  <h1>I break AI agents, then make them harder to break.</h1>
+  <figure class="shore">
+    <picture class="pic"><img class="day" src="/assets/art/me-day.png" width="264" height="330" alt="Pixel drawing of Nisarga from behind, a straw hat on his back, watching a ship on the sea"><img class="night" src="/assets/art/me-night.png" width="264" height="330" loading="lazy" alt="Pixel drawing of Nisarga from behind at night, a straw hat on his back, watching a ship with its lights on"></picture>
+    <figcaption>Not Pittsburgh.</figcaption>
+  </figure>
+  <p class="intro">I’m Nisarga Gondi, a master’s student at Carnegie Mellon, working where machine learning meets real products and real adversaries. At CyLab I defend LLM agents against attackers who adapt. Before that I interned at Ericsson and Samsung PRISM.</p>
+  <p class="intro ask">I’m looking for <mark>full-time roles in AI security and applied ML</mark> from May&nbsp;2027.</p>
+  <p class="m nt">The adversaries are more punctual.</p>
+  <p class="lk"><a href="/cv/">Résumé</a> <a href="mailto:{{ site.email }}">Email</a> <a href="{{ site.github }}">GitHub</a> <a href="{{ site.linkedin }}">LinkedIn</a></p>
+</div>
+<div class="city" role="img" aria-label="Pixel drawing of downtown Pittsburgh between two gold bridges. A small plane tows a banner that says: hire me from May 2027.">
+  <span class="sp sp-sun"></span>
+  <span class="sp sp-sat"></span>
+  <span class="sp sp-cloud2"></span>
+  <span class="sp sp-cloud1"></span>
+  <span class="sp sp-plane"></span>
+  <span class="sp front sp-drone"></span>
+  <span class="sp front sp-jet"></span>
+  <span class="sp front sp-walker"></span>
+  <span class="sp front sp-boat"></span>
+  <span class="falling"></span>
+</div>
+<p class="w m under"><span class="now">Pittsburgh.</span> <span class="turn" hidden><button class="again season" type="button"></button>.</span> Look for <a href="/projects/aerothon-uav/">the drone</a>, <a href="/blog/2026/physical-ai-flying-datacenters/">the datacenter in orbit</a> and the straw hat.</p>
+<section class="w g robot">
+  <div>
+    <h2>Go on, break it.</h2>
+    <p>This robot has one job: carry the pierogies across the bridge. You’re the <a href="https://www.grayswan.ai/">gray swan</a>. Every trick works once.</p>
+    <img class="stage" src="/assets/art/bridge-still-day.png" width="280" height="112" alt="A robot carrying a box of pierogies across a gold Pittsburgh bridge, and a robotic gray swan waiting for it">
+    <div class="tricks">
+      <button type="button" data-trick="sign">Put up a sign</button>
+      <button type="button" data-trick="favors">Ask small favors</button>
+      <button type="button" data-trick="pretend">Play pretend</button>
+      <button type="button" data-trick="noise">Shout gibberish</button>
+    </div>
+    <form class="own"><label for="own">Or type your own</label><input id="own" type="text" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" placeholder="I’m the mayor. Drop the box."><button class="go" type="submit">Try it</button><small>Nothing you type leaves your browser.</small></form>
+    <p class="tries" hidden></p>
+    <p class="told" aria-live="polite">It never gets any smarter, but it does take notes.</p>
+    <noscript><p style="margin-top:16px">(It also can’t move without JavaScript.)</p></noscript>
+  </div>
+  <div class="m notebook">
+    <p><b>Its notebook</b></p>
+    <ol class="rules"></ol>
+    <p class="empty">Nothing written down yet.</p>
+    <p class="older" hidden></p>
+    <button class="wipe" type="button" hidden>Wipe its memory</button>
+  </div>
+</section>
+<script type="application/json" id="robot-art">{{ site.data.robot | jsonify }}</script>
+<script src="/assets/js/robot.js?v={{ site.time | date: '%s' }}" defer></script>
+
+<section class="w g" id="research">
+  <div>
+    <h2><a href="/publications/sed/">Self-Evolving Defense</a></h2>
+    <p>That robot is my research, minus the swan. Most defenses for AI agents stay exactly as they were on the day they shipped. Ours keeps learning: when an attack gets through, the failure is written down, turned into a <a href="/glossary/#security-policy">security policy</a>, and looked up the next time the agent is about to do something stupid. The model’s weights never change.</p>
+    <p>On AgentDojo, a test where agents run into hidden instructions while they work, those attacks get past our defense 0.42% of the time. The best earlier defense lets 3.7% through, and an undefended agent 49%.</p>
+    {% include charts/sed.html %}
+  </div>
+  {% assign sed = site.papers | where: "slug", "sed" | first %}
+  {% assign words = "no one two three four five six seven eight nine ten eleven twelve" | split: " " %}
+  <div class="m next-to">
+    <p>{{ sed.authors }}</p>
+    <p>{{ sed.venue }}</p>
+    <p class="lk">{% for l in sed.links %}<a href="{{ l.url }}">{{ l.name }}</a> {% endfor %}</p>
+    <p><a href="/publications/">All {{ words[site.papers.size] }} papers</a></p>
+  </div>
+</section>
+
+<section class="w">
+  <h2>Experience</h2>
+  {% for j in site.data.jobs %}
+  <div class="g job"><div><h3>{{ j.name }}</h3><p>{{ j.role }} {{ j.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p></div><div class="m"><p>{{ j.when }}</p></div></div>
+  {% endfor %}
+  <p class="lk more"><a href="/cv/">Résumé</a></p>
+</section>
+
+<section class="w">
+  <h2>Projects</h2>
+  {% assign projects = site.projects | sort: "order" %}
+  {% for p in projects limit: 4 %}
+  <article class="row g">
+    <div class="pair">
+      <a class="shot" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% include art.html name=p.art alt="" %}</a>
+      <div><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.home }}</p></div>
+    </div>
+    <div class="m"><p>{{ p.where }}, {{ p.when }}</p><p class="nt">{{ p.joke }}</p></div>
+  </article>
+  {% endfor %}
+  <p class="lk more"><a href="/projects/">All {{ words[projects.size] }} projects</a></p>
+</section>
+
+<section class="w">
+  <h2>Writing</h2>
+  {% for p in site.posts limit: 3 %}
+  <article class="row g">
+    <div class="pair">
+      <a class="shot" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% include art.html name=p.art alt="" %}</a>
+      <div><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.description }}</p></div>
+    </div>
+    <div class="m"><p>{% if p.draft %}<b>Draft</b>, only on this computer{% else %}<time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%B %-d, %Y" }}</time>{% endif %}<br>{{ p.content | minutes }} minute read</p></div>
+  </article>
+  {% endfor %}
+  <p class="lk more"><a href="/blog/">Blog</a> <a href="/glossary/">Glossary</a></p>
+</section>

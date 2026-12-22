@@ -1,0 +1,21 @@
+# The home page shows name, role, note and when, so `note` is where the one result goes. The résumé page shows name, role, when and did.
+- name: CyLab, Carnegie Mellon
+  when: November 2025 to now
+  role: Research on AI security for LLM agents.
+  note: With [our defense](/publications/sed/), instructions hidden in an agent’s data work **0.42%** of the time. Without it, 49%.
+  did:
+    - Joint first author of [Self-Evolving Defense](/publications/sed/), which turns the attacks that got through into security policies an agent can look up. Nothing gets retrained.
+    - Built the Python pipeline that tests it on AgentDojo, DTap, HarmBench and RedCode.
+    - Prototyping [scam detection for text messages](/projects/quik-scam/) that runs offline, on the phone.
+- name: Ericsson, Bangalore
+  when: March to July 2025
+  role: Software engineering intern.
+  note: My [sizing tool](/projects/ericsson-qdt/) plans a 5G monitoring cluster in **minutes**. By hand it took hours.
+  did:
+    - The [Quick Dimensioning Tool](/projects/ericsson-qdt/) sizes observability deployments for 5G. It covers more than 50 profiles and took the job from hours to minutes.
+- name: Samsung PRISM, Bangalore
+  when: March to September 2024
+  role: Research and development intern.
+  note: Taught Bixby [which notifications matter](/projects/samsung-bixby/), right on the phone and with **93.15%** accuracy.
+  did:
+    - Built an Android app and a model that [sort phone notifications](/projects/samsung-bixby/), trained on more than 10,000 real ones. It is 93.15% accurate and runs on the phone with ONNX.
