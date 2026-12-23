@@ -2,10 +2,10 @@
 title: Catching scam texts on the phone itself
 short: Quik
 order: 1
-home: I’m prototyping a model that spots scam texts on the phone itself, so nobody has to send their messages to a server. The app is a fork of an open-source Android messenger.
-description: I’m prototyping a model that spots scam texts on the phone itself, so nobody has to send their messages to a server. The app is a fork of Quik, an open-source Android messenger.
+home: I prototyped a model that spots scam texts on the phone itself, so nobody has to send their messages to a server. The app is a fork of an open-source Android messenger.
+description: I prototyped a model that spots scam texts on the phone itself, so nobody has to send their messages to a server. The app is a fork of Quik, an open-source Android messenger.
 where: CyLab, Carnegie Mellon
-when: November 2025 to now
+when: November 2025 to March 2026
 built: Kotlin, Android and Python
 joke: The fake delivery text always arrives when you are actually waiting for a package.
 art: quik
@@ -17,7 +17,7 @@ links:
 
 The fake delivery text always arrives when you are actually waiting for a package. Cleverness is optional. It just has to show up on the day you ordered something, in the app you already trust, with a link that looks like the one you tapped last week.
 
-At CyLab I work on catching those on the phone itself. If a model has to read your texts to help you, it had better live next to them. Shipping them to a server so a bigger model can squint at them solves a scam by creating a different problem. The offline model is still a prototype.
+At CyLab I worked on catching those on the phone itself. If a model has to read your texts to help you, it had better live next to them. Shipping them to a server so a bigger model can squint at them solves a scam by creating a different problem. The offline model is a prototype.
 
 We forked [Quik](https://github.com/quik-sms/quik), an open-source Android messenger that people already use, instead of writing Yet Another Messenger Nobody Installs. The study code stays on our fork, because their users did not sign up to be my test subjects.
 

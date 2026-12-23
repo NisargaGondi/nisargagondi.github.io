@@ -6,7 +6,7 @@
   did:
     - Joint first author of [Self-Evolving Defense](/publications/sed/), which turns the attacks that got through into security policies an agent can look up. Nothing gets retrained.
     - Built the Python pipeline that tests it on AgentDojo, DTap, HarmBench and RedCode.
-    - Prototyping [scam detection for text messages](/projects/quik-scam/) that runs offline, on the phone.
+    - Prototyped [scam detection for text messages](/projects/quik-scam/) that runs offline, on the phone.
 - name: Ericsson, Bangalore
   when: March to July 2025
   role: Software engineering intern.
